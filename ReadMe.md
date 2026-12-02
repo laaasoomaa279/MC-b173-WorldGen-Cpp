@@ -23,7 +23,24 @@ This Module is an isolated and closed module, it doesn't contain **disk I/O**, *
 ### What is Excluded
 - ANYTHING RELATED TO STORAGE/PHYSICS/WORLDSIM/RENDER/.. AND DOESN'T HELP IN WORLDGEN-ONLY FEATURES
 
-## 2. Module Structure
+## 2. Screenshots & Verification
+
+The suite verifies bit-exact terrain generation, Nether cavern slices, authentic Far Lands int32 saturation, and top-down hillshaded biome atlases rendered directly to uncompressed 24-bit BMPs via `test_inspect`:
+
+| 1:1 High-Res Biome & Ocean Atlas (`world_atlas.bmp`) | Nether Vertical Cavern Slice Y=0..127 (`nether_slice.bmp`) |
+| :---: | :---: |
+| ![World Atlas](Screenshots/world_atlas.jpg) | ![Nether Slice](Screenshots/nether_slice.jpg) |
+
+| Far Lands Top-Down Boundary $X \ge 12,550,821$ | Far Lands 4-Panel Panorama (+X, -X, Deep, Corner) |
+| :---: | :---: |
+| ![Far Lands Top-Down](Screenshots/farlands_topdown.jpg) | ![Far Lands Panorama](Screenshots/farlands_panorama.jpg) |
+
+| 1:1 Baked Surface Map with Player Spawn (`world_map.bmp`) |
+| :---: |
+| ![World Map](Screenshots/world_map.bmp) |
+
+
+## 3. Module Structure
 
 The codebase contains **10 focused, single-responsibility files** (1 public C header and 9 internal C++20 implementation files):
 
@@ -48,3 +65,14 @@ MC-b173-WorldGen-Cpp/
 │   └── test_inspect.cpp
 ├── CMakeLists.txt
 └── README.md
+
+## 4. Build & Run
+
+Requires CMake 3.21+, MinGW-w64 (GCC 16.1.0+ with C++20 and C11 support).
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure -V
+.\build\test_inspect.exe --auto
+```
