@@ -29,11 +29,11 @@ The suite verifies bit-exact terrain generation, Nether cavern slices, authentic
 
 | 1:1 High-Res Biome & Ocean Atlas (`world_atlas.bmp`) | Nether Vertical Cavern Slice Y=0..127 (`nether_slice.bmp`) |
 | :---: | :---: |
-| ![World Atlas](Screenshots/world_atlas.jpg) | ![Nether Slice](Screenshots/nether_slice.jpg) |
+| ![World Atlas](Screenshots/world_atlas.bpm) | ![Nether Slice](Screenshots/nether_slice.bpm) |
 
 | Far Lands Top-Down Boundary $X \ge 12,550,821$ | Far Lands 4-Panel Panorama (+X, -X, Deep, Corner) |
 | :---: | :---: |
-| ![Far Lands Top-Down](Screenshots/farlands_topdown.jpg) | ![Far Lands Panorama](Screenshots/farlands_panorama.jpg) |
+| ![Far Lands Top-Down](Screenshots/farlands_topdown.bpm) | ![Far Lands Panorama](Screenshots/farlands_panorama.bpm) |
 
 | 1:1 Baked Surface Map with Player Spawn (`world_map.bmp`) |
 | :---: |
